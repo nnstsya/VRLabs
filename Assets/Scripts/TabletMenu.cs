@@ -4,7 +4,7 @@ public class TabletMenu : MonoBehaviour
 {
     public GameObject tablet;
     public Transform head;
-    public float distance = 0.5f;
+    public float distance = 0.6f;
     public float height = -0.15f;
     public float tilt = 15f;
 
