@@ -6,8 +6,13 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/Lab2_VR.unity
+    guid: 48b1a87ad58d4494fb244029de9c0215
+  - enabled: 1
     path: Assets/Scenes/Lab1_Workshop.unity
     guid: 0ba8f6491a3fbcb45ba1008d4b9f8ce5
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: f59abae3f3acdfc4b905f9f5d65a70c7, type: 2}
+    com.unity.xr.openxr.settings4: {fileID: 11400000, guid: e374ed38f73e1e741b2d36fceb804d6e, type: 2}
   m_UseUCBPForAssetBundles: 0
