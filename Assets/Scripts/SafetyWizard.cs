@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
 
 [System.Serializable]
@@ -27,6 +29,7 @@ public class SafetyWizard : MonoBehaviour
     public Button nextButton;
     public Text nextButtonText;
     public WizardQuestion[] questions;
+    public UnityEvent onFinished;
 
     public Color normalColor = new Color(0.25f, 0.28f, 0.33f);
     public Color selectedColor = new Color(0.2f, 0.5f, 0.85f);
@@ -39,6 +42,7 @@ public class SafetyWizard : MonoBehaviour
     int correctCount;
     int mistakes;
     float startTime;
+    List<int> mistakeQuestions = new List<int>();
 
     public int CorrectCount
     {
@@ -48,6 +52,11 @@ public class SafetyWizard : MonoBehaviour
     public int Mistakes
     {
         get { return mistakes; }
+    }
+
+    public int[] MistakeQuestions
+    {
+        get { return mistakeQuestions.ToArray(); }
     }
 
     public float Duration { get; private set; }
@@ -122,6 +131,7 @@ public class SafetyWizard : MonoBehaviour
             index = 0;
             correctCount = 0;
             mistakes = 0;
+            mistakeQuestions.Clear();
             Finished = false;
             startTime = Time.time;
             ShowQuestion();
@@ -163,6 +173,7 @@ public class SafetyWizard : MonoBehaviour
         else
         {
             mistakes++;
+            mistakeQuestions.Add(index + 1);
             feedbackText.text = "Неправильно. Правильна відповідь виділена зеленим.";
             feedbackText.color = wrongColor;
             optionButtons[selected].image.color = wrongColor;
@@ -200,6 +211,7 @@ public class SafetyWizard : MonoBehaviour
         PlayerPrefs.SetFloat("wizard_time", Duration);
         PlayerPrefs.SetInt("wizard_passed", Passed ? 1 : 0);
         PlayerPrefs.Save();
+        onFinished.Invoke();
         Debug.Log("Інструктаж завершено: " + correctCount + "/" + questions.Length + ", помилок " + mistakes + ", час " + Duration.ToString("F1") + " с");
     }
 
