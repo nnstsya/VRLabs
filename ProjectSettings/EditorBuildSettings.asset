@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/Lab6_MixedReality.unity
+    guid: 7b9116b0dc777c94694f7a8c87896de9
+  - enabled: 1
     path: Assets/Scenes/Lab5_Network.unity
     guid: a0f8e4f896d942948858791c517c2963
   - enabled: 1
